@@ -23,8 +23,7 @@ Before doing any actual work, it is necessary to prepare your local machine for 
 
 3. Go to http://github.com and create a GitHub account, if you don’t have one yet. Use the previously introduced email to create the GitHub account. That way GitHub will be able to associate your git commits with your GitHub profile.
 4. Fork the [OpenIoE](https://github.com/scorelab/OpenIoE) repo. In the upper left corner there is Fork button. A “copy” of the project will appear in the list of your repositories.
-
-5.Generate SSH keys and add the public key to your GitHub account. GitHub provides a very good article on how to do that.
+5. Generate SSH keys and add the public key to your GitHub account. GitHub provides a very good article on how to do that.
 6. Go to the page where the forked OpenIoE project is. Copy the SSH clone URL from the right sidebar. Clone the forked project to your system files: 
 
     $ git clone git@github.com:username/OpenIoE.git
