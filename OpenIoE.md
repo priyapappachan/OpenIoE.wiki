@@ -26,7 +26,7 @@ Before doing any actual work, it is necessary to prepare your local machine for 
 5.Generate SSH keys and add the public key to your GitHub account. GitHub provides a very good article on how to do that.
 6. Go to the page where the forked OpenIoE project is. Copy the SSH clone URL from the right sidebar. If your username is john-doe, then the url will be git@github.com:john-doe/.git. Now clone the forked project to your system files: 
 
-git clone git@github.com:john-doe/OpenIoE.git
+$ git clone git@github.com:john-doe/OpenIoE.git
 
 
 ### Install and configure cassandra
