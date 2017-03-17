@@ -10,7 +10,25 @@ OpenIoE is Open-source middleware platform for building, managing, and integrati
 *   Support for timeline series modelling
 
 ## Installation
+
 ### Clone the Github repository
+Before doing any actual work, it is necessary to prepare your local machine for developement and deploy Systers Portal locally.
+
+1. Install git on your local computer. If on Ubuntu, run 'sudo apt-get install git-core'
+2. Set up your name and email address in git configuration:
+    $ git config --global user.name "username"
+    $ git config --global user.email useremail
+
+Go to http://github.com and create a GitHub account, if you don’t have one yet. Use the previously introduced email to create the GitHub account. That way GitHub will be able to associate your git commits with your GitHub profile.
+
+Fork the [OpenIoE](https://github.com/scorelab/OpenIoE) repo. In the upper left corner there is Fork button. A “copy” of the project will appear in the list of your repositories.
+
+Generate SSH keys and add the public key to your GitHub account. GitHub provides a very good article on how to do that.
+
+    Go to the page where the forked OpenIoE project is. Copy the SSH clone URL from the right sidebar. If your username is john-doe, then the url will be git@github.com:john-doe/.git. Now clone the forked project to your system files:
+git clone git@github.com:john-doe/OpenIoE.git
+
+
 ### Install and configure cassandra
 #### Prerequistes
 1. The latest version of Java 8, either the Oracle Java Standard Edition 8 or OpenJDK 8. To verify that you have the correct version of java installed, type java -version.
@@ -20,13 +38,14 @@ OpenIoE is Open-source middleware platform for building, managing, and integrati
 
 1. Add the Apache repository of Cassandra to /etc/apt/sources.list.d/cassandra.sources.list, for example for version 3.6:
 echo "deb http://www.apache.org/dist/cassandra/debian 36x main" | sudo tee -a /etc/apt/sources.list.d/cassandra.sources.list
-2. Add the Apache Cassandra repository keys: curl https://www.apache.org/dist/cassandra/KEYS | sudo apt-key add -
+2. Add the Apache Cassandra repository keys: 
+curl https://www.apache.org/dist/cassandra/KEYS | sudo apt-key add -
 3. Update the repositories: sudo apt-get update
 4. Install Cassandra: sudo apt-get install cassandra
 
 ## Usage
 ### Make sure Cassandra server is up
-You can start Cassandra with sudo service cassandra start and stop it with sudo service cassandra stop. However, normally the service will start automatically. For this reason be sure to stop it if you need to make any configuration changes. Verify that Cassandra is running by invoking nodetool status from the command line.
+You can start Cassandra with 'sudo service cassandra start' and stop it with 'sudo service cassandra stop'. Verify that Cassandra is running by invoking nodetool status from the command line.
 
 
 
