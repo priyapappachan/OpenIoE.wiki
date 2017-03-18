@@ -47,10 +47,34 @@ curl https://www.apache.org/dist/cassandra/KEYS | sudo apt-key add -
 
 The application.yml file can be found in OpenIoE/rest_api/src/main/resources/config. Set cassandraUrl under ioe section to localhost.
 
+### Install dependencies 
+You must install and configure the following dependencies on your machine for running the application. 
+1. Install gradle and gradlew. We use gradlew to run spring boot in the backend.
+2. Install node.js. We use Node to run a development web server and build the project. In most cases, you'll also want to also install npm, which is the Node.js package manager.
+3. Install development tools like Bower and BrowserSync.
+4. Install gulp and all gulp dependencies using the commands 'npm install -g gulp' and 'npm install --save-dev'
+
 ## Usage
 ### Make sure Cassandra server is up
 You can start Cassandra with 'sudo service cassandra start' and stop it with 'sudo service cassandra stop'. Verify that Cassandra is running by invoking nodetool status from the command line.
 
 ### Run Artemis message broker
+The executable for running the artemis message broker is found in /message_broker/bin.
 
 ### Run Spring Boot backend
+Spring Boot is run by 'gradlew' executable in /rest_api. Run the following commands in two separate terminals to create a blissful development experience where your browser auto-refreshes when files change on your hard drive.
+./gradlew
+gulp
+
+Go to http://localhost:8080 in your browser where you can configure a user account and create devices and sensors.
+
+## Storing data
+
+Data can be stored via the REST endpoint and the message broker. Both methods accept the payload as JSON. An example is {"sensorId":1,"data":"24","description":"test","timestamp":"2016-07-30T21:29:34+02:00"}
+
+## Retreiving data
+
+Using the REST end point data can be retreived. http://127.0.0.1:8080/api/sensors/1/data where 1 is the sensor id http://127.0.0.1:8080/api/sensors/1/data?dates=2016-07-30,2016-07-2 where multiple dates can be specified
+
+    The request should pass the Authentication token
+
