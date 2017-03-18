@@ -64,6 +64,8 @@ The executable for running the artemis message broker is found in /message_broke
 ### Run Spring Boot backend
 Spring Boot is run by 'gradlew' executable in /rest_api. Run the following commands in two separate terminals to create a blissful development experience where your browser auto-refreshes when files change on your hard drive.
 ./gradlew
+
+
 gulp
 
 Go to http://localhost:8080 in your browser where you can configure a user account and create devices and sensors.
@@ -76,5 +78,5 @@ Data can be stored via the REST endpoint and the message broker. Both methods ac
 
 Using the REST end point data can be retreived. http://127.0.0.1:8080/api/sensors/1/data where 1 is the sensor id http://127.0.0.1:8080/api/sensors/1/data?dates=2016-07-30,2016-07-2 where multiple dates can be specified
 
-    The request should pass the Authentication token
+The request should pass the Authentication token.
 
