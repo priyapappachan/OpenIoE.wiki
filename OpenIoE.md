@@ -12,7 +12,7 @@ OpenIoE is Open-source middleware platform for building, managing, and integrati
 ## Installation
 
 ### Clone the Github repository
-Before doing any actual work, it is necessary to prepare your local machine for developement and deploy OpenIoE locally.
+Before doing any actual work, it is necessary to prepare your local machine for development and deploy OpenIoE locally.
 
 1. Install git on your local computer. If on Ubuntu, run 'sudo apt-get install git-core'
 2. Set up your name and email address in git configuration:
@@ -51,14 +51,6 @@ The application.yml file can be found in OpenIoE/rest_api/src/main/resources/con
 ### Make sure Cassandra server is up
 You can start Cassandra with 'sudo service cassandra start' and stop it with 'sudo service cassandra stop'. Verify that Cassandra is running by invoking nodetool status from the command line.
 
-###Run Artemis message broker
-###Run Spring Boot backend
+### Run Artemis message broker
 
-
-
-
-
-
-
-
-
+### Run Spring Boot backend
