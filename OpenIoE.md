@@ -10,8 +10,8 @@ OpenIoE is Open-source middleware platform for building, managing, and integrati
 *   Support for timeline series modelling
 
 ## Table of Contents
-### [Installation](#installation)  
-#### [Clone the Github repository](#emphasis)  
+* ### [Installation](#installation)  
+* #### [Clone the Github repository](#clone the github repository)  
 
 
 
