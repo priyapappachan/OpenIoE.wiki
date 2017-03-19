@@ -10,6 +10,7 @@ OpenIoE is Open-source middleware platform for building, managing, and integrati
 *   Support for timeline series modelling
 
  ## Table of Contents
+* [Docker](#docker)
 * [Installation](#installation)
     * [Clone the Github repository](#clone-the-github-repository)  
     * [Install and configure cassandra](#install-and-configure-cassandra)
@@ -23,6 +24,14 @@ OpenIoE is Open-source middleware platform for building, managing, and integrati
     * [Run Spring Boot backend](#run-spring-boot-backend)
 * [Storing data](#storing-data)
 * [Retreiving data](#retreiving-data)
+
+## Docker
+
+* All the services required to run the platform can be easily started via bundled docker-compose.yml located in rest_api/src/main/docker
+* Browse to rest_api/src/main/docker and run docker-compose up -d
+* Open 127.0.0.1 in the web browser where you can configure a user account and create devices and sensors
+* To stop the platform, run docker-compose stop in the same folder as above
+* Logs can be observed via docker-compose logs [CONTAINER] (ex: ioe-app)
 
 ## Installation
 
