@@ -9,8 +9,9 @@ OpenIoE is Open-source middleware platform for building, managing, and integrati
 *   Frontend for the IoT server which can show data and manage devices 
 *   Support for timeline series modelling
 
-[Installation](#installation)  
-[Emphasis](#emphasis)  
+## Table of Contents
+### [Installation](#installation)  
+#### [Clone the Github repository](#emphasis)  
 
 
 
