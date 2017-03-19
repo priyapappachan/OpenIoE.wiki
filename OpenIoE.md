@@ -10,7 +10,7 @@ OpenIoE is Open-source middleware platform for building, managing, and integrati
 *   Support for timeline series modelling
 
  ## Table of Contents
-* #### [Installation](#installation)] 
+* #### [Installation](#installation)
     * #### [Clone the Github repository](#clone-the-github-repository)  
     * #### [Install and configure cassandra](#install-and-configure-cassandra)
         * #### [Prerequistes](#prerequistes)
@@ -95,6 +95,7 @@ curl -X POST --header 'Content-Type: application/json' --header 'Accept: applica
 
 The request should pass the Authentication token. The authentication token can be obtained either from ioe api documentation page - http://127.0.0.1:8080/#/docs or from the browser's localStorage under the key jhi-authenticationToken.
 
+<a name="retreiving-data"/> 
 ## Retreiving data
 
 Using the REST end point data can be retreived. http://127.0.0.1:8080/api/sensors/1/data where 1 is the sensor id http://127.0.0.1:8080/api/sensors/1/data?dates=2016-07-30,2016-07-2 where multiple dates can be specified
