@@ -62,21 +62,26 @@ You can start Cassandra with 'sudo service cassandra start' and stop it with 'su
 The executable for running the artemis message broker is found in /message_broker/bin.
 
 ### Run Spring Boot backend
-Spring Boot is run by 'gradlew' executable in /rest_api. Run the following commands in two separate terminals to create a blissful development experience where your browser auto-refreshes when files change on your hard drive.
-./gradlew
+Spring Boot is run by 'gradlew' executable in /rest_api. Run sudo ./gradlew to start running the application.
 
-
-gulp
-
-Go to http://localhost:8080 in your browser where you can configure a user account and create devices and sensors.
+Go to http://localhost:8080 in your browser where you can configure a user account and create devices and sensors. While creating sensors, StoreType field value should be NORMAL or EXPIRE in order to avoid Server errors.
 
 ## Storing data
 
-Data can be stored via the REST endpoint and the message broker. Both methods accept the payload as JSON. An example is {"sensorId":1,"data":"24","description":"test","timestamp":"2016-07-30T21:29:34+02:00"}
+Data can be stored via the REST endpoint and the message broker. Both methods accept the payload as JSON. An example is 
+
+curl -X POST --header 'Content-Type: application/json' --header 'Accept: application/json' --header 'Authorization: Bearer <access_token>' -d '{
+  "data": "24",
+  "description": "test",
+  "sensorId": 1,
+  "timestamp": "2017-03-19T09:47:44.526Z"
+}' 'http://127.0.0.1:8080/api/sensor-data'
+
+The request should pass the Authentication token. The authentication token can be obtained either from ioe api documentation page - http://127.0.0.1:8080/#/docs or from the browser's localStorage under the key jhi-authenticationToken.
 
 ## Retreiving data
 
 Using the REST end point data can be retreived. http://127.0.0.1:8080/api/sensors/1/data where 1 is the sensor id http://127.0.0.1:8080/api/sensors/1/data?dates=2016-07-30,2016-07-2 where multiple dates can be specified
 
-The request should pass the Authentication token. The authentication token can be obtained either from ioe api documentation page - http://127.0.0.1:8080/#/docs or from the browser's localStorage under the key jhi-authenticationToken.
+
 
