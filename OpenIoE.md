@@ -69,9 +69,9 @@ Go to http://localhost:8080 in your browser where you can configure a user accou
 ## Storing data
 
 Data can be stored via the REST endpoint and the message broker. Both methods accept the payload as JSON. An example is 
-
-curl -X POST --header 'Content-Type: application/json' --header 'Accept: application/json' --header 'Authorization: Bearer <access_token>' -d '{
 ```json
+curl -X POST --header 'Content-Type: application/json' --header 'Accept: application/json' --header 'Authorization: Bearer <access_token>' -d '{
+
   "data": "24",
   "description": "test",
   "sensorId": 1,
