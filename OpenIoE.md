@@ -14,6 +14,15 @@ OpenIoE is Open-source middleware platform for building, managing, and integrati
     * #### [Clone the Github repository](#clone-the-github-repository)  
     * #### [Install and configure cassandra](#install-and-configure-cassandra)
         * #### [Prerequistes](#prerequistes)
+        * #### [Cassandra installation steps](#cassandra-installation-steps)
+    * ####[Configure 'ioe' section in application.yml](#configure-ioe-section-in-applicationyml)
+    * ####[Install dependencies](#install-dependencies) 
+* ####[Usage](#usage)
+    * ####[Make sure Cassandra server is up](#make-sure-cassandra-server-is-up) 
+    * ####[Run Artemis message broker](#run-artemis-message-broker)
+    * ####[Run Spring Boot backend](#run-spring-boot-backend)
+* ####[Storing data](#storing-data)
+* ####[Retreiving data](#retreiving-data)
 
 ## Installation
 
