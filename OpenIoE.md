@@ -10,8 +10,8 @@ OpenIoE is Open-source middleware platform for building, managing, and integrati
 *   Support for timeline series modelling
 
  ## Table of Contents
-* #### [Installation](#installation)
-    * #### [Clone the Github repository](#clone-the-github-repository)  
+* [Installation](#installation)
+    * [Clone the Github repository](#clone-the-github-repository)  
     * #### [Install and configure cassandra](#install-and-configure-cassandra)
         * #### [Prerequistes](#prerequistes)
         * #### [Cassandra installation steps](#cassandra-installation-steps)
@@ -21,7 +21,7 @@ OpenIoE is Open-source middleware platform for building, managing, and integrati
     * #### [Make sure Cassandra server is up](#make-sure-cassandra-server-is-up) 
     * #### [Run Artemis message broker](#run-artemis-message-broker)
     * #### [Run Spring Boot backend](#run-spring-boot-backend)
-* #### [Storing data](#storing-data)
+* [Storing data](#storing-data)
 * #### [Retreiving data](https://github.com/priyapappachan/OpenIoE/wiki/OpenIoE#retreiving-data)
 
 ## Installation
