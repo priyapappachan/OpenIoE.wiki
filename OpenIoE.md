@@ -13,7 +13,7 @@ OpenIoE is Open-source middleware platform for building, managing, and integrati
 [Emphasis](#emphasis)  
 
 
-<a name="installation"/> 
+
 ## Installation
 
 ### Clone the Github repository
