@@ -18,6 +18,7 @@ OpenIoE is Open-source middleware platform for building, managing, and integrati
         * [Cassandra installation steps](#cassandra-installation-steps)
     * [Configure 'ioe' section in application.yml](#configure-ioe-section-in-applicationyml)
     * [Install dependencies](#install-dependencies) 
+* [Concepts](#concepts)
 * [Usage](#usage)
     * [Make sure Cassandra server is up](#make-sure-cassandra-server-is-up) 
     * [Run Artemis message broker](#run-artemis-message-broker)
@@ -77,6 +78,10 @@ You must install and configure the following dependencies on your machine for ru
 2. Install node.js. We use Node to run a development web server and build the project. In most cases, you'll also want to also install npm, which is the Node.js package manager.
 3. Install development tools like Bower and BrowserSync.
 4. Install gulp and all gulp dependencies using the commands 'npm install -g gulp' and 'npm install --save-dev'
+
+## Concepts
+### Cassandra
+### ActiveMQ Artemis
 
 ## Usage
 ### Make sure Cassandra server is up
