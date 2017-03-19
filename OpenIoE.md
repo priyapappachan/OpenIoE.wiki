@@ -19,6 +19,8 @@ OpenIoE is an Open-source middleware platform for building, managing, and integr
     * [Configure 'ioe' section in application.yml](#configure-ioe-section-in-applicationyml)
     * [Install dependencies](#install-dependencies) 
 * [Concepts](#concepts)
+    * [Cassandra](#cassandra)
+    * [ActiveMQ](#activemq)
 * [Usage](#usage)
     * [Make sure Cassandra server is up](#make-sure-cassandra-server-is-up) 
     * [Run Artemis message broker](#run-artemis-message-broker)
@@ -81,7 +83,10 @@ You must install and configure the following dependencies on your machine for ru
 
 ## Concepts
 ### Cassandra
-### ActiveMQ Artemis
+Cassandra is a free and open source distributed database management system designed to handle large amounts of data across servers. It is a type of NoSQL database which is used to handle sensor data in OpenIoE.
+
+### ActiveMQ 
+ActiveMQ is an open source message broker written in Java and is used to reliably communicate between two distributed processes.
 
 ## Usage
 ### Make sure Cassandra server is up
