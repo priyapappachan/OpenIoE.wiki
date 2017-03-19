@@ -71,10 +71,12 @@ Go to http://localhost:8080 in your browser where you can configure a user accou
 Data can be stored via the REST endpoint and the message broker. Both methods accept the payload as JSON. An example is 
 
 curl -X POST --header 'Content-Type: application/json' --header 'Accept: application/json' --header 'Authorization: Bearer <access_token>' -d '{
+```json
   "data": "24",
   "description": "test",
   "sensorId": 1,
   "timestamp": "2017-03-19T09:47:44.526Z"
+```
 }' 'http://127.0.0.1:8080/api/sensor-data'
 
 The request should pass the Authentication token. The authentication token can be obtained either from ioe api documentation page - http://127.0.0.1:8080/#/docs or from the browser's localStorage under the key jhi-authenticationToken.
