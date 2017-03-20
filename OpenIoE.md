@@ -82,11 +82,6 @@ You must install and configure the following dependencies on your machine for ru
 4. Install gulp and all gulp dependencies using the commands 'npm install -g gulp' and 'npm install --save-dev'
 
 ## Concepts
-### Cassandra
-Cassandra is a free and open source distributed database management system designed to handle large amounts of data across servers. It is a type of NoSQL database which is used to handle sensor data in OpenIoE.
-
-### ActiveMQ 
-ActiveMQ is an open source message broker written in Java and is used to reliably communicate between two distributed processes.
 
 ## Usage
 ### Make sure Cassandra server is up
