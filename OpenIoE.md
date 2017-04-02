@@ -111,9 +111,46 @@ Spring Boot is run by 'gradlew' executable in /rest_api. Run sudo ./gradlew to s
 
 Go to http://localhost:8080 in your browser where you can configure a user account and create devices and sensors. While creating sensors, StoreType field value should be NORMAL or EXPIRE in order to avoid Server errors.
 
+Example
+Suppose user John has many devices one of which is Moto X. Moto X has various sensors. John can create a new account in OpenIoE by providing username, password and email id. The user account has to activated by admin by signing as admin. A new user entry will be created in the user table along with created by, created date, last modified by and last modified date details. The user john can then sign in to the OpenIoE. When signed in, an entry will be added to Audit Event table with event type AUTHENTICATION_SUCCESS.
+
+Suppose John has user id 1. John can create a new device with following fields.
+
+Device id    : 1
+Name         : Moto X(String type)
+Description : device(String type)
+Type           : smartphone (String type)
+Serial          : device (String type)
+User           : 1 (select user from dropdown) 
+
+Only name field is mandatory. A device is created with device id 1.
+
+John can now create sensor for MotoX device with the following fields.
+
+Sensor id    : 1
+Name         : GPS(String type)
+Description : GPS sensor(String type)
+Type           : smartphone sensor (String type)
+Serial          : sensor (String type)
+StoreType  : NORMAL
+Table id      : 1 (String type)
+Device       : 1 (select device from dropdown)
+User           : 1 (select user from dropdown)
+
+
+A sensor with sensor id 1 is created. John can create many sensors for the same device. A table of the format data_x where x is an integer will be created in cassandra. Let the table created be data_1. 
+
+A subscription can be created by John for a sensor in a device created by a user. No fields are mandatory.
+
+Subscription id  : 1
+Device               : 2 (select device from dropdown)
+Sensor               : 2 (select sensor from dropdown)
+User                 : 2 (select user from dropdown)
+
+
 ## Storing data
 
-Data can be stored via the REST endpoint and the message broker. Both methods accept the payload as JSON. An example is 
+Data can be stored in Cassandra via the REST endpoint and the message broker. Both methods accept the payload as JSON. An example is 
 ```json
 curl -X POST --header 'Content-Type: application/json' --header 'Accept: application/json' --header 'Authorization: Bearer <access_token>' -d '{
   "data": "24",
@@ -127,7 +164,8 @@ The request should pass the Authentication token. The authentication token can b
 
 ## Retreiving data
 
-Using the REST end point data can be retreived. http://127.0.0.1:8080/api/sensors/1/data where 1 is the sensor id http://127.0.0.1:8080/api/sensors/1/data?dates=2016-07-30,2016-07-2 where multiple dates can be specified
+Using the REST end point data can be retreived. http://127.0.0.1:8080/api/sensors/1/data where 1 is the sensor id http://127.0.0.1:8080/api/sensors/1/data?dates=2016-07-30,2016-07-2 where multiple dates can be specified.
+
 
 
 
