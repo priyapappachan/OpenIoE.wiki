@@ -19,8 +19,6 @@ OpenIoE is an Open-source middleware platform for building, managing, and integr
     * [Configure 'ioe' section in application.yml](#configure-ioe-section-in-applicationyml)
     * [Install dependencies](#install-dependencies) 
 * [Concepts](#concepts)
-    * [Cassandra](#cassandra)
-    * [ActiveMQ](#activemq)
 * [Usage](#usage)
     * [Make sure Cassandra server is up](#make-sure-cassandra-server-is-up) 
     * [Run Artemis message broker](#run-artemis-message-broker)
@@ -82,6 +80,24 @@ You must install and configure the following dependencies on your machine for ru
 4. Install gulp and all gulp dependencies using the commands 'npm install -g gulp' and 'npm install --save-dev'
 
 ## Concepts
+### User
+A new user can be created in OpenIoE with username, password and email id. The user account has to be activated by the admin in order to login as the new user. 
+
+### Device
+A device is an entity in OpenIoE which can be any computing device that connects wirelessly to a network with the ability to transmit data. The device is associated with a user who controls the device. The devices are embedded with sensors and each device can have many sensors. A name, description, type and serial is also defined for a device. Also there is one to many relationship from device to subscriptions which is defined below. 
+
+### Sensor
+The sensor is another entity in OpenIoE. The sensor is associated with a device and a user. The sensor also has one to many relationship to subscriptions. The sensor can have a storeType as NORMAL or EXPIRE. These are the storeTypes defined in nosql.StoreTypes.java. A name, description, type and serial is also defined for sensors. Only name field is defined as mandatory field. The storeType should be NORMAL in order to avoid errors. 
+
+When a new sensor is created successfully, an empty table is created in cassandra automatically for the newly created sensor. This cassandra table has fields data, event time, description and value.  Cassandra is used only for handling sensor data.
+
+In order to insert sensor data to Cassandra storage POST operation can be used. The data can be provided in json format. In order to retrieve sensor data from cassandra, rest api can be used. The data can be stored and retrieved using message broker also.
+
+### Subscription
+A subscription is another entity that can be created in OpenIoE. The subscription is associated with a user, device and sensor with one to many mappings. The subscription has fields id, device, user and sensor where no fields are mandatory.
+
+### Sensor data
+The sensor data is an entity which can be created in OpenIoE. It is used to store the sensor data using message broker and rest api.
 
 ## Usage
 ### Make sure Cassandra server is up
