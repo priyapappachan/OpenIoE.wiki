@@ -129,13 +129,13 @@ John can now create sensor for MotoX device with the following fields.
 ```json
 Sensor id    : 1
 Name         : GPS(String type)
-Description : GPS sensor(String type)
-Type           : smartphone sensor (String type)
-Serial          : sensor (String type)
-StoreType  : NORMAL
-Table id      : 1 (String type)
+Description  : GPS sensor(String type)
+Type         : smartphone sensor (String type)
+Serial       : sensor (String type)
+StoreType    : NORMAL
+Table id     : 1 (String type)
 Device       : 1 (select device from dropdown)
-User           : 1 (select user from dropdown)
+User         : 1 (select user from dropdown)
 ```
 
 A sensor with sensor id 1 is created. John can create many sensors for the same device. A table of the format data_x where x is an integer will be created in cassandra. Let the table created be data_1. 
@@ -143,9 +143,9 @@ A sensor with sensor id 1 is created. John can create many sensors for the same 
 A subscription can be created by John for a sensor in a device created by a user. No fields are mandatory.
 ```json
 Subscription id  : 1
-Device               : 2 (select device from dropdown)
-Sensor               : 2 (select sensor from dropdown)
-User                 : 2 (select user from dropdown)
+Device           : 2 (select device from dropdown)
+Sensor           : 2 (select sensor from dropdown)
+User             : 2 (select user from dropdown)
 ```
 
 ## Storing data
