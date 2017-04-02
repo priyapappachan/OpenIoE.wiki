@@ -111,7 +111,7 @@ Spring Boot is run by 'gradlew' executable in /rest_api. Run sudo ./gradlew to s
 
 Go to http://localhost:8080 in your browser where you can configure a user account and create devices and sensors. While creating sensors, StoreType field value should be NORMAL or EXPIRE in order to avoid Server errors.
 
-Example
+## Example
 Suppose user John has many devices one of which is Moto X. Moto X has various sensors. John can create a new account in OpenIoE by providing username, password and email id. The user account has to activated by admin by signing as admin. A new user entry will be created in the user table along with created by, created date, last modified by and last modified date details. The user john can then sign in to the OpenIoE. When signed in, an entry will be added to Audit Event table with event type AUTHENTICATION_SUCCESS.
 
 Suppose John has user id 1. John can create a new device with following fields.
@@ -165,6 +165,9 @@ The request should pass the Authentication token. The authentication token can b
 ## Retreiving data
 
 Using the REST end point data can be retreived. http://127.0.0.1:8080/api/sensors/1/data where 1 is the sensor id http://127.0.0.1:8080/api/sensors/1/data?dates=2016-07-30,2016-07-2 where multiple dates can be specified.
+In order to retrieve sensor data of sensor 4 from cassandra storage, following command can be used.
+
+curl -X GET --header 'Accept: application/json' --header 'Authorization: Bearer <token> 'http://127.0.0.1:8080/api/sensors/1/data'
 
 
 
