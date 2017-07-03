@@ -104,7 +104,7 @@ The sensor data is an entity which can be created in OpenIoE. It is used to stor
 You can start Cassandra with 'sudo service cassandra start' and stop it with 'sudo service cassandra stop'. Verify that Cassandra is running by invoking nodetool status from the command line.
 
 ### Run Artemis message broker
-The executable for running the artemis message broker is found in /message_broker/bin.
+The executable for running the artemis message broker is found in /message_broker/bin. Run ./artemis run in order to start the broker.
 
 ### Run Spring Boot backend
 Spring Boot is run by 'gradlew' executable in /rest_api. Run sudo ./gradlew to start running the application.
