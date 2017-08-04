@@ -94,7 +94,10 @@ When a new sensor is created successfully, an empty table is created in cassandr
 In order to insert sensor data to Cassandra storage POST operation can be used. The data can be provided in json format. In order to retrieve sensor data from cassandra, rest api can be used. The data can be stored and retrieved using message broker also.
 
 ### Subscription
-A subscription is another entity that can be created in OpenIoE. The subscription is associated with a user, device and sensor with one to many mappings. The subscription has fields id, device, user and sensor where no fields are mandatory.
+A subscription is another entity that can be created in OpenIoE. The subscription is associated with a user, device and sensor with one to many mappings. The subscription has fields id, device, user, sensor and topicFilter where no fields are mandatory.
+
+###Publication
+A publication is another entity that can be created in OpenIoE. The publication is associated with a user, device and sensor with one to many mappings. The publication has fields id, device, user, sensor and topicFilter where no fields are mandatory.
 
 ### Sensor data
 The sensor data is an entity which can be created in OpenIoE. It is used to store the sensor data using message broker and rest api.
@@ -146,7 +149,19 @@ Subscription id  : 1
 Device           : 2 (select device from dropdown)
 Sensor           : 2 (select sensor from dropdown)
 User             : 2 (select user from dropdown)
+TopicFilter      : gps(String type)
 ```
+
+The user has to create a new publication in order to publish to topics.
+A publication can be created by John for a sensor in a device created by a user. 
+```json
+Publication id   : 1
+Device           : 2 (select device from dropdown)
+Sensor           : 2 (select sensor from dropdown)
+User             : 2 (select user from dropdown)
+TopicFilter      : gps(String type)
+```
+When new data is received using http post method from the devices, OpenIoE checks if this sensor and topic has a publication entry. If it is found then data is published to the topic specified in the message.  
 
 ## Storing data
 
