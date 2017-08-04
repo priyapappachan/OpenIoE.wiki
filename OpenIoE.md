@@ -96,7 +96,7 @@ In order to insert sensor data to Cassandra storage POST operation can be used. 
 ### Subscription
 A subscription is another entity that can be created in OpenIoE. The subscription is associated with a user, device and sensor with one to many mappings. The subscription has fields id, device, user, sensor and topicFilter where no fields are mandatory.
 
-###Publication
+### Publication
 A publication is another entity that can be created in OpenIoE. The publication is associated with a user, device and sensor with one to many mappings. The publication has fields id, device, user, sensor and topicFilter where no fields are mandatory.
 
 ### Sensor data
