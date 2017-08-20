@@ -143,7 +143,8 @@ User         : 1 (select user from dropdown)
 
 A sensor with sensor id 1 is created. John can create many sensors for the same device. A table of the format data_x where x is an integer will be created in cassandra. Let the table created be data_1. 
 
-A subscription can be created by John for a sensor in a device created by a user. No fields are mandatory.
+A subscription can be created by John for a sensor in a device created by a user. No fields are mandatory. The user has to create a new subscription in order to subscribe to required topics of sensors.
+
 ```json
 Subscription id  : 1
 Device           : 2 (select device from dropdown)
@@ -162,6 +163,27 @@ User             : 2 (select user from dropdown)
 TopicFilter      : gps(String type)
 ```
 When new data is received using http post method from the devices, OpenIoE checks if this sensor and topic has a publication entry. If it is found then data is published to the topic specified in the message.  
+
+## Publish - subscribe behavior
+
+The sensor data can be published using rest end point and message broker with MQTT support. Both methods accept the payload as JSON. An example for publishing data with rest endpoint using curl command is 
+```json
+curl -X POST --header 'Content-Type: application/json' --header 'Accept: application/json' --header 'Authorization: Bearer <access_token>' -d '{
+  "data": "24",
+  "description": "test",
+  "sensorId": 1,
+  "timestamp": "2017-03-19T09:47:44.526Z",
+  "topic" : "gps"
+}' 'http://127.0.0.1:8080/api/sensors/{id}'
+```
+The user can also publish data using MQTT protocol with MQTT client applications by sending the data of the following form to the topic 'gps'.
+```json
+  "data": "24",
+  "description": "test",
+  "sensorId": 1,
+  "timestamp": "2017-03-19T09:47:44.526Z"
+```
+The user can subscribe to topics defined for subscription entity using MQTT client applications by providing the topic name as gps. Whenever a new data is published, it will be stored in Cassandra and can be received by the user.
 
 ## Storing data
 
@@ -183,7 +205,6 @@ Using the REST end point data can be retreived. http://127.0.0.1:8080/api/sensor
 In order to retrieve sensor data of sensor 4 from cassandra storage, following command can be used.
 
 curl -X GET --header 'Accept: application/json' --header 'Authorization: Bearer <token> 'http://127.0.0.1:8080/api/sensors/1/data'
-
 
 
 
