@@ -23,6 +23,7 @@ OpenIoE is an Open-source middleware platform for building, managing, and integr
     * [Make sure Cassandra server is up](#make-sure-cassandra-server-is-up) 
     * [Run Artemis message broker](#run-artemis-message-broker)
     * [Run Spring Boot backend](#run-spring-boot-backend)
+* [Publish - Subscribe](#publish---subscribe-behavior)
 * [Storing data](#storing-data)
 * [Retreiving data](#retreiving-data)
 
